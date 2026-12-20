@@ -1,0 +1,30 @@
+:root {
+  --teal: #0f766e; --teal-light: #f0fdfa; --bg: #f8fafc; --border: #cbd5e1; --ink: #0f172a;
+  --ok-bg: #dcfce7; --ok-fg: #166534;
+  --late-bg: #ffedd5; --late-fg: #c2410c;
+  --miss-bg: #fee2e2; --miss-fg: #991b1b;
+}
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; }
+header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin: 18px auto; max-width: 1200px; }
+input, select, textarea { width: 100%; padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+.btn { background: var(--teal); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 13px; }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+.btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+.btn.active-tab { background: var(--teal); color: #fff; border-color: var(--teal); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: middle; }
+th { background: #f1f5f9; font-weight: 600; }
+.box-on-time { background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; }
+.box-late { background: var(--late-bg); color: var(--late-fg); font-weight: 600; }
+.box-missing { background: var(--miss-bg); color: var(--miss-fg); font-style: italic; font-weight: 600; }
+.legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; font-size: 11px; }
+.legend span { padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge-imp { background: var(--miss-bg); color: var(--miss-fg); }
+.badge-norm { background: var(--teal-light); color: var(--teal); }
+.muted { color: #475569; font-size: 12px; }
+.hidden { display: none !important; }
