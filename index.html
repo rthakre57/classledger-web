@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassLedger Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <strong style="font-size:17px;color:#0f766e;">ClassLedger</strong>
+    <div id="topActions" class="hidden" style="display:flex;gap:8px;">
+      <button class="btn" id="btnExportXlsx">Download Master Excel (.xlsx)</button>
+      <button class="btn btn-outline" id="btnLogout">Sign Out</button>
+    </div>
+  </header>
+
+  <section id="authView" class="card" style="max-width:460px;">
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="btn active-tab" id="tabFaculty" type="button">Faculty</button>
+      <button class="btn btn-outline" id="tabStudent" type="button">Student</button>
+    </div>
+
+    <!-- Faculty Sign In -->
+    <form id="facultyLoginForm">
+      <h3>Faculty Sign In</h3>
+      <input id="fId" placeholder="Faculty ID (e.g. FAC01)" required />
+      <input id="fPass" type="password" placeholder="Password" required />
+      <button class="btn" type="submit" style="width:100%;">Sign In</button>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;">
+        <a href="#" id="linkRegister">First-Time Faculty Setup</a>
+        <a href="#" id="linkForgot">Forgot Password? (Email Only)</a>
+      </div>
+    </form>
+
+    <!-- Faculty Register (No Recovery Phrase) -->
+    <form id="facultyRegisterForm" class="hidden">
+      <h3>Create Faculty Account</h3>
+      <input id="regId" placeholder="Faculty ID (e.g. FAC01)" required />
+      <input id="regName" placeholder="Full Name" required />
+      <input id="regEmail" type="email" placeholder="Registered Email" required />
+      <input id="regPass" type="password" placeholder="Password (min 4 chars)" required />
+      <button class="btn" type="submit" style="width:100%;">Register Faculty</button>
+      <p style="font-size:12px;"><a href="#" id="backToLoginFromReg">Back to Sign In</a></p>
+    </form>
+
+    <!-- Email-Only Faculty Password Reset -->
+    <form id="facultyForgotForm" class="hidden">
+      <h3>Faculty Password Reset (Registered Email Only)</h3>
+      <input id="rstEmail" type="email" placeholder="Registered Email" required />
+      <button class="btn btn-outline" id="btnSendResetCode" type="button" style="width:100%;margin-bottom:10px;">Send 6-Digit Email Code</button>
+      <input id="rstCode" placeholder="6-Digit Verification Code" />
+      <input id="rstNewPass" type="password" placeholder="New Password (min 4 chars)" />
+      <button class="btn" type="submit" style="width:100%;">Reset Password</button>
+      <p style="font-size:12px;"><a href="#" id="backToLoginFromForgot">Back to Sign In</a></p>
+    </form>
+
+    <!-- Student Sign In (Email ID + Passcode) -->
+    <form id="studentLoginForm" class="hidden">
+      <h3>Student Sign In (Single-Row Access)</h3>
+      <input id="sEmail" type="email" placeholder="Assigned Student Email ID" required />
+      <input id="sPass" type="password" placeholder="Assigned Passcode" required />
+      <button class="btn" type="submit" style="width:100%;">Open My Row</button>
+    </form>
+
+    <p id="authMsg" style="color:#991b1b;font-size:12px;margin-top:8px;"></p>
+  </section>
+
+  <!-- Main Workspace -->
+  <section id="workspaceView" class="card hidden">
+    <div id="workspaceHeader" style="margin-bottom:8px;"></div>
+    <div class="legend">
+      <span class="box-on-time">Submitted Before Date</span>
+      <span class="box-late">Late Submission</span>
+      <span class="box-missing">Not Submitted</span>
+    </div>
+    <div id="tabBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn active-tab" data-tab="submissions">Submissions</button>
+      <button class="btn btn-outline" data-tab="evaluation">Evaluation (A/B/C/D)</button>
+      <button class="btn btn-outline" data-tab="dashboard">Dashboard (Internal &amp; External)</button>
+      <button class="btn btn-outline" data-tab="announcements">Announcements</button>
+      <button class="btn btn-outline faculty-only" data-tab="roster">Roster &amp; Student Emails</button>
+    </div>
+    <div id="sheetContainer"></div>
+  </section>
+
+  <input type="file" id="hiddenPdfInput" accept="application/pdf,.pdf" class="hidden" />
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
